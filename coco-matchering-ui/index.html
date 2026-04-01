@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coco Matchering</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎛️ Coco Matchering</h1>
+      <p class="subtitle">Professional audio mastering in seconds</p>
+    </header>
+
+    <main>
+      <form id="masterForm">
+        <!-- Target Track -->
+        <div class="upload-group">
+          <label>Target Track <span class="required">*</span></label>
+          <div class="upload-zone" id="targetZone" data-field="target">
+            <div class="upload-icon">🎵</div>
+            <p class="upload-label">Drop your track here or <span class="link">click to browse</span></p>
+            <p class="upload-hint">WAV, MP3, FLAC, AIFF, OGG — up to 100MB</p>
+            <p class="file-name" id="targetFileName"></p>
+            <input type="file" id="targetInput" accept=".wav,.mp3,.flac,.aiff,.ogg" hidden />
+          </div>
+        </div>
+
+        <!-- Reference Track -->
+        <div class="upload-group">
+          <label>Reference Track <span class="optional">(optional)</span></label>
+          <div class="upload-zone" id="referenceZone" data-field="reference">
+            <div class="upload-icon">🎶</div>
+            <p class="upload-label">Drop a reference here or <span class="link">click to browse</span></p>
+            <p class="upload-hint">If omitted, the server default will be used</p>
+            <p class="file-name" id="referenceFileName"></p>
+            <input type="file" id="referenceInput" accept=".wav,.mp3,.flac,.aiff,.ogg" hidden />
+          </div>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-primary">
+          <span id="submitLabel">Master My Track</span>
+        </button>
+      </form>
+
+      <!-- Status Section -->
+      <section id="statusSection" class="hidden">
+        <div class="job-id-row">
+          <span class="job-label">Job ID:</span>
+          <code id="jobIdDisplay"></code>
+        </div>
+
+        <div class="steps">
+          <div class="step" id="stepQueued">
+            <span class="step-dot"></span>
+            <span class="step-text">Queued</span>
+          </div>
+          <div class="step-connector"></div>
+          <div class="step" id="stepProcessing">
+            <span class="step-dot"></span>
+            <span class="step-text">Processing</span>
+          </div>
+          <div class="step-connector"></div>
+          <div class="step" id="stepDone">
+            <span class="step-dot"></span>
+            <span class="step-text">Done</span>
+          </div>
+        </div>
+
+        <div id="spinner" class="spinner hidden"></div>
+
+        <p id="errorMessage" class="error-message hidden"></p>
+
+        <a id="downloadBtn" class="btn-download hidden" href="#" download>
+          ⬇️ Download Mastered Track
+        </a>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
