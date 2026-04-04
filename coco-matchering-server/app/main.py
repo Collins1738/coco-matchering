@@ -6,7 +6,7 @@ from fastapi.responses import FileResponse
 from fastapi.middleware.cors import CORSMiddleware
 from .redis_client import set_job, get_job
 from .worker import process_track
-from .config import UPLOAD_DIR, OUTPUT_DIR, MAX_FILE_SIZE_MB
+from .config import UPLOAD_DIR, OUTPUT_DIR, MAX_FILE_SIZE_MB, DEFAULT_REFERENCE_PATH
 
 app = FastAPI(title="Coco Matchering API")
 
@@ -40,7 +40,7 @@ async def upload(
     target_path = save_upload(target, job_id, "target")
 
     # Use default reference if none provided
-    default_ref = os.getenv("DEFAULT_REFERENCE_PATH", "")
+    default_ref = DEFAULT_REFERENCE_PATH
     if reference:
         reference_path = save_upload(reference, job_id, "reference")
     elif default_ref and os.path.exists(default_ref):
