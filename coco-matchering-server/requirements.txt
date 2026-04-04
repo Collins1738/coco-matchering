@@ -4,3 +4,4 @@ celery[redis]
 redis
 matchering
 python-multipart
+python-dotenv
