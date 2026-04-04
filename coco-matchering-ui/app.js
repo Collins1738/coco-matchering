@@ -1,5 +1,5 @@
 // ─── Config ───────────────────────────────────────────────────────────────────
-const API_BASE_URL = "http://192.168.1.167:8000";
+const API_BASE_URL = "https://fastapi-server-production-e144.up.railway.app";
 const POLL_INTERVAL_MS = 2000;
 
 // ─── State ────────────────────────────────────────────────────────────────────
