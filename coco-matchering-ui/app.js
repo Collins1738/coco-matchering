@@ -130,23 +130,8 @@ async function pollStatus(jobId) {
       clearInterval(pollTimer);
       spinner.classList.add("hidden");
       setSubmitting(false);
-      downloadBtn.onclick = async (e) => {
-        e.preventDefault();
-        try {
-          const res = await fetch(`${API_BASE_URL}/download/${jobId}`);
-          const blob = await res.blob();
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = "mastered.wav";
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-        } catch (err) {
-          alert("Download failed: " + err.message);
-        }
-      };
+      downloadBtn.href = `${API_BASE_URL}/download/${jobId}`;
+      downloadBtn.removeAttribute("onclick");
       downloadBtn.classList.remove("hidden");
     } else if (job.status === "error") {
       clearInterval(pollTimer);
