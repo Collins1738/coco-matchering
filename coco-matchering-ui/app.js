@@ -130,8 +130,31 @@ async function pollStatus(jobId) {
       clearInterval(pollTimer);
       spinner.classList.add("hidden");
       setSubmitting(false);
-      downloadBtn.href = `${API_BASE_URL}/download/${jobId}`;
-      downloadBtn.removeAttribute("onclick");
+      downloadBtn.onclick = async (e) => {
+        e.preventDefault();
+        const originalText = downloadBtn.innerHTML;
+        downloadBtn.innerHTML = "⏳ Preparing download…";
+        try {
+          const res = await fetch(`${API_BASE_URL}/download/${jobId}`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const blob = await res.blob();
+          // Use a blob: URL (same-origin) so the `download` attribute works
+          // across all browsers including Opera mobile — cross-origin hrefs
+          // ignore the download attribute and just navigate instead.
+          const blobUrl = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = blobUrl;
+          a.download = "mastered.wav";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+        } catch (err) {
+          alert("Download failed: " + err.message);
+        } finally {
+          downloadBtn.innerHTML = originalText;
+        }
+      };
       downloadBtn.classList.remove("hidden");
     } else if (job.status === "error") {
       clearInterval(pollTimer);
